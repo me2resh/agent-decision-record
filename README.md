@@ -290,7 +290,7 @@ Organizations using AgDR:
 
 | Organization | Description |
 |--------------|-------------|
-| [ApexScript](https://apexscript.com) | AI-first software consultancy |
+| [ApexYard](https://github.com/me2resh/apexyard) | Open-source SDLC framework that records its agents' decisions as AgDRs |
 
 *Want to be listed? Open a PR!*
 
