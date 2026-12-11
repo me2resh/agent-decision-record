@@ -21,7 +21,7 @@ Build integrations for AI tools:
 - **Cursor** - Add to `tools/cursor/`
 - **GitHub Copilot** - Add to `tools/copilot/`
 - **Windsurf** - Add to `tools/windsurf/`
-- **Other AI assistants** - Create new directory
+- **Other AI assistants** - Create a new directory
 
 ### 3. Translations
 
@@ -84,4 +84,4 @@ Create templates for specific domains:
 
 ## Questions?
 
-Open an issue or reach out to hello@me2resh.com.
+Open an issue or send an email to hello@me2resh.com.

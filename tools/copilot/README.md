@@ -30,11 +30,11 @@ mkdir -p /path/to/your/project/.github/instructions
 cp agdr.instructions.md /path/to/your/project/.github/instructions/agdr.instructions.md
 ```
 
-This provides the AgDR template and format rules when editing files in `docs/agdr/`.
+This file gives Copilot the AgDR template and format rules when it edits files in `docs/agdr/`.
 
 ## What It Does
 
-When Copilot detects a technical decision during coding, it will:
+When Copilot detects a technical decision during coding, it follows these steps:
 
 1. Stop before implementing
 2. Compare at least 2 real options

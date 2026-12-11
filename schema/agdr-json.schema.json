@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/me2resh/agent-decision-record/schema/agdr-json.schema.json",
-  "title": "Agent Decision Record JSON serialisation",
+  "title": "Agent Decision Record JSON serialization",
   "description": "JSON representation of the AgDR information model. It has the same meaning as the Markdown representation.",
   "type": "object",
   "required": ["mediaType", "specVersion", "id", "timestamp", "agent", "model", "trigger", "status", "title", "yStatement", "optionsConsidered", "decision"],

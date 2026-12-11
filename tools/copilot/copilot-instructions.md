@@ -1,23 +1,23 @@
 ## Agent Decision Records (AgDR)
 
-Before making any technical decision, document it as an Agent Decision Record.
+Before you make any technical decision, document it as an Agent Decision Record.
 
-Technical decisions include: choosing libraries, designing schemas, picking architecture patterns, selecting auth approaches, adding dependencies, or choosing between implementation strategies.
+Technical decisions include the choice of a library, a schema design, an architecture pattern, an auth approach, a new dependency, or an implementation strategy.
 
-When you detect a decision point, STOP before implementing. Compare at least 2 real options with pros and cons. Create the AgDR file at `docs/agdr/AgDR-{NNNN}-{slug}.md` before writing implementation code.
+When you detect a decision point, STOP before you implement the decision. Compare at least 2 real options with pros and cons. Create the AgDR file at `docs/agdr/AgDR-{NNNN}-{slug}.md` before you write implementation code.
 
 Every AgDR must include a Y-statement summary: "In the context of [situation], facing [concern], I decided [decision] to achieve [goal], accepting [tradeoff]."
 
 ### Decision Gate Constraints
 
-Before creating an AgDR, resolve these constraints:
+Before you create an AgDR, resolve these constraints:
 
-- **Do not** document a decision before understanding the real problem
-- **Do not** accept the first option — at least 2 viable alternatives must be compared. This applies to the full and the short template. When only one option is viable, still list at least one rejected option in the table, and say in one line why it is not viable
-- **Do not** list pros/cons you haven't verified — base claims on evidence
-- **Do not** write "better" or "faster" without specifics — use measurable criteria
-- **Do not** proceed without naming the tradeoff you're accepting
+- **Do not** document a decision before you understand the real problem
+- **Do not** accept the first option. Compare at least 2 viable options. This rule applies to the full template and to the short template. When only one option is viable, still list at least one rejected option in the table. State in one line why that option is not viable.
+- **Do not** list pros/cons that you have not verified. Base claims on evidence.
+- **Do not** write "better" or "faster" without specific data. Use measurable criteria.
+- **Do not** proceed until you name the tradeoff that you accept
 
-Do not create AgDRs for trivial choices like variable names, formatting, or following existing project conventions.
+Do not create AgDRs for trivial choices, such as variable names or formatting, or for choices that follow existing project conventions.
 
 Reference: https://github.com/me2resh/agent-decision-record

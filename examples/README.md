@@ -1,6 +1,6 @@
 # AgDR Examples
 
-Real-world Agent Decision Records from production projects. All examples are anonymised but based on actual decisions made by AI coding agents.
+These are real Agent Decision Records from production projects. All examples are anonymized, but each one is based on a real decision that an AI coding agent made.
 
 ## Examples
 
@@ -24,7 +24,7 @@ Real-world Agent Decision Records from production projects. All examples are ano
 
 We welcome examples from your projects! To contribute:
 
-1. Anonymise any sensitive information (product names, internal URLs, team details)
+1. Anonymize any sensitive information (product names, internal URLs, team details)
 2. Ensure the decision is real (not hypothetical)
 3. Follow the [template](../agdr-template.md)
 4. Open a PR with your example

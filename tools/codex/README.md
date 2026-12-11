@@ -9,7 +9,7 @@ mkdir -p "$CODEX_HOME/skills"
 cp -R tools/codex/agdr-decide "$CODEX_HOME/skills/agdr-decide"
 ```
 
-If `CODEX_HOME` is not set, copy into your local Codex home:
+If `CODEX_HOME` is not set, copy the folder into your local Codex home directory:
 
 ```bash
 mkdir -p ~/.codex/skills
@@ -24,11 +24,11 @@ Invoke the skill explicitly in a prompt:
 $agdr-decide decide REST vs GraphQL for the new API
 ```
 
-You can also rely on automatic triggering when a prompt clearly asks for a technical choice.
+Codex can also start the skill automatically when a prompt clearly asks for a technical choice.
 
 ## What It Does
 
-When Codex is about to make a non-trivial technical decision, the skill will:
+When Codex is about to make a non-trivial technical decision, the skill follows these steps:
 
 1. Stop before implementing
 2. Compare at least 2 real options with pros/cons
@@ -39,7 +39,7 @@ When Codex is about to make a non-trivial technical decision, the skill will:
 
 | File | Purpose |
 |------|---------|
-| `agdr-decide/SKILL.md` | Skill instructions for Codex decision gating and AgDR generation |
+| `agdr-decide/SKILL.md` | Skill instructions for the Codex decision gate and for AgDR generation |
 
 ## Learn More
 

@@ -13,7 +13,7 @@ The rule uses `trigger: always_on`, so AgDR enforcement is active in every Casca
 
 ## What It Does
 
-When Windsurf Cascade detects a technical decision during coding (choosing a library, picking an architecture pattern, etc.), it will:
+When Windsurf Cascade detects a technical decision during coding (choosing a library, picking an architecture pattern, etc.), it follows these steps:
 
 1. Stop before implementing
 2. Present options with pros/cons
@@ -24,7 +24,7 @@ When Windsurf Cascade detects a technical decision during coding (choosing a lib
 
 You ask Cascade: "Add authentication to this API"
 
-Instead of just implementing JWT, Cascade will:
+Cascade does not implement JWT immediately. Instead, Cascade follows these steps:
 1. Compare options (JWT, OAuth2, API keys, session-based)
 2. Create `docs/agdr/AgDR-0001-auth-strategy.md`
 3. Then implement the chosen approach

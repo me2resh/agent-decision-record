@@ -17,7 +17,7 @@ This works with any LLM-based coding tool that supports system prompts or custom
 
 ### `agdr-enforcement.md`
 
-Contains three prompt variants:
+This file contains four prompt variants:
 
 | Variant | Use Case |
 |---------|----------|
@@ -28,7 +28,7 @@ Contains three prompt variants:
 
 ## Usage Example
 
-Paste into your AI's system prompt:
+Paste this text into your AI assistant's system prompt:
 
 ```
 When making technical decisions during coding, you MUST create an Agent Decision Record (AgDR).
