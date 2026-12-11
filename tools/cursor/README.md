@@ -27,7 +27,7 @@ cat .cursorrules >> /path/to/your/project/.cursorrules
 
 ## What It Does
 
-When Cursor detects a technical decision during coding (choosing a library, picking an architecture pattern, etc.), it will:
+When Cursor detects a technical decision during coding (choosing a library, picking an architecture pattern, etc.), it follows these steps:
 
 1. Stop before implementing
 2. Present options with pros/cons
@@ -38,7 +38,7 @@ When Cursor detects a technical decision during coding (choosing a library, pick
 
 You ask Cursor: "Add a state management library to this React app"
 
-Instead of just installing Redux, Cursor will:
+Cursor does not install Redux immediately. Instead, Cursor follows these steps:
 1. Compare options (Redux, Zustand, Jotai, Context API)
 2. Create `docs/agdr/AgDR-0001-state-management-library.md`
 3. Then install and configure the chosen library

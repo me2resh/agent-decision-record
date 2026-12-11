@@ -8,17 +8,17 @@
 [![Changelog Lockstep](https://github.com/me2resh/agent-decision-record/actions/workflows/changelog-lockstep.yml/badge.svg)](https://github.com/me2resh/agent-decision-record/actions/workflows/changelog-lockstep.yml)
 [![SkillShield](https://skillshield.io/api/v1/badge/1daff16083a7aeed.svg)](https://skillshield.io/report/1daff16083a7aeed)
 
-**Your AI agent just picked one library over another, chose a data model, and settled an architecture question — faster than you could read this sentence. Where's the record of *why*?**
+**An AI agent can choose a library, a data model, and an architecture in seconds. Where is the record of *why* it made each choice?**
 
-AI coding agents (Claude Code, Codex, Copilot, Cursor, Windsurf) now make consequential technical decisions at machine speed: libraries, patterns, migrations, whole architectures. You skim the diff, approve the PR, and it ships. Six weeks later a test breaks, a cost spikes, or a new hire asks *"why is it built this way?"* — and nobody, human or agent, can reconstruct the reasoning. The context evaporated the moment that session ended.
+AI coding agents (Claude Code, Codex, Copilot, Cursor, Windsurf) now make consequential technical decisions very quickly: libraries, patterns, migrations, whole architectures. You skim the diff, approve the PR, and it ships. Six weeks later, a test fails, a cost increases suddenly, or a new hire asks *"why is it built this way?"* Nobody, human or agent, can reconstruct the reasoning. The context was lost when that session ended.
 
-**An Agent Decision Record (AgDR) is that missing record.** It's a small, structured Markdown file — context, the options weighed, the decision, and the trade-off accepted — written by the agent *at the moment it makes the call* and committed alongside the code it governs. Think [Architecture Decision Record](https://github.com/joelparkerhenderson/architecture-decision-record), but authored by the agent in real time, carrying the metadata (model, trigger, timestamp) an audit actually needs.
+**An Agent Decision Record (AgDR) is that missing record.** It is a small, structured Markdown file that records the context, the options considered, the decision, and the accepted tradeoff. The agent writes it *at the moment it makes the decision*, and the file is committed with the code that it governs. It is similar to an [Architecture Decision Record](https://github.com/joelparkerhenderson/architecture-decision-record), but the agent writes it in real time, and the record carries the metadata (model, trigger, timestamp) that an audit actually needs.
 
-It's an open standard: a Markdown representation, a JSON serialisation, schemas for both, and validators that CI runs on every PR. Drop it into any repo, with any agent — [no framework required](#adopt-in-5-minutes). This README is the tour; **[SPEC.md](SPEC.md)** is the normative reference for every field, enum, representation, and body rule.
+It is an open standard: a Markdown representation, a JSON serialization, schemas for both, and validators that CI runs on every PR. Add it to any repo and use it with any agent. [No framework is required](#adopt-in-5-minutes). This README is an overview. **[SPEC.md](SPEC.md)** is the normative reference for every field, enum, representation, and body rule.
 
 ## What an AgDR looks like
 
-A real one, spec-valid, in about ten seconds of reading:
+This is a real AgDR that is valid against the spec. You can read it in about ten seconds:
 
 ```markdown
 ---
@@ -50,18 +50,18 @@ tests 3–5× faster while keeping a Jest-compatible API the team already knows.
 - May need workarounds for a few Jest-only plugins
 ```
 
-That's the whole shape: frontmatter you can lint, a one-line [Y-statement](SPEC.md#6-the-y-statement-good-vs-too-vague), the alternatives that were actually on the table, and the trade-off owned out loud. See more in [examples/](examples/).
+That is the complete structure: frontmatter that you can lint, a one-line [Y-statement](SPEC.md#6-the-y-statement-good-vs-too-vague), the alternatives that the agent actually considered, and a clear statement of the accepted tradeoff. See more in [examples/](examples/).
 
 ## Why it matters now
 
-Agents write code faster than any team can narrate its own reasoning. Without a record that keeps pace, the decisions still happen — they just become invisible:
+Agents write code faster than any team can record its own reasoning. Without a record that the agent writes at the same time as the code, the decisions still occur, but nobody can see them:
 
 - **Decisions are invisible** — no record of why the agent chose React over Vue
 - **Context is lost** — the next session starts fresh, with no memory of the last call
-- **Teams can't audit** — PR review sees *what* changed, never *why* it was chosen
-- **Knowledge doesn't transfer** — new engineers can't reconstruct AI-made decisions
+- **Teams cannot audit** — PR review sees *what* changed, never *why* it was chosen
+- **Knowledge does not transfer** — new engineers cannot reconstruct AI-made decisions
 
-AgDR closes the gap by having the agent document each decision in a structured, human-readable file that lives with the code — so the reasoning survives the session that produced it.
+With AgDR, the agent records each decision in a structured, human-readable file that is stored with the code. The file keeps the reasoning after the agent session ends.
 
 ## Key Differences from ADR
 
@@ -78,23 +78,23 @@ AgDR closes the gap by having the agent document each decision in a structured, 
 
 ## Adopt in 5 minutes
 
-AgDR is a plain standard, not a product — **you don't need ApexYard or any framework to use it.** The fastest on-ramp is whichever agent you already run; the most portable is a copied template plus the validator.
+AgDR is a plain standard, not a product. **You do not need ApexYard or any framework to use it.** The fastest method is to use the agent that you already run. The most portable method is to copy the template and the validator.
 
-**The zero-dependency path** — copy three things into your repo and you're done:
+**The zero-dependency method:** copy these three files into your repo:
 
 1. **The template** — [`agdr-template.md`](agdr-template.md) (or [the short one](agdr-template-short.md)); agents write files to `docs/agdr/AgDR-NNNN-*.md`.
 2. **The schema** — [`schema/agdr.schema.json`](schema/agdr.schema.json), so frontmatter is machine-checkable.
 3. **The check** — vendor [`scripts/validate-agdr.js`](scripts/validate-agdr.js) (or the [`validate-agdr.yml`](.github/workflows/validate-agdr.yml) workflow) so CI rejects malformed records.
 
-**Pin a version.** Those three files are a snapshot of a versioned standard, so take them from a tagged [release](https://github.com/me2resh/agent-decision-record/releases) rather than from `main` — otherwise nothing records *which* version you adopted, and the next person to re-vendor quietly picks up a different one:
+**Pin a version.** Those three files are a snapshot of a versioned standard. Take them from a tagged [release](https://github.com/me2resh/agent-decision-record/releases), not from `main`. If you take them from `main`, nothing records *which* version you adopted. The next person who re-vendors the files can then get a different version without notice:
 
 ```bash
 git clone --branch v1.2.0 --depth 1 https://github.com/me2resh/agent-decision-record.git
 ```
 
-That tag is also what you cite when you record adopting AgDR as an AgDR of your own. [CHANGELOG.md](CHANGELOG.md) lists what changed between versions.
+Also cite that tag when you record your adoption of AgDR in an AgDR of your own. [CHANGELOG.md](CHANGELOG.md) lists what changed between versions.
 
-Or wire it into your agent directly:
+Or add it directly to your agent:
 
 ### Install as Claude Code Plugin
 
@@ -125,7 +125,7 @@ $agdr-decide which testing framework to use
 
 ### Using System Prompts (any AI)
 
-Add to your AI assistant's context:
+Add this text to the context of your AI assistant:
 
 ```
 Before making any technical decision (choosing libraries, patterns, or architecture),
@@ -133,11 +133,11 @@ create an AgDR document following the template at:
 https://github.com/me2resh/agent-decision-record
 ```
 
-Whichever route you pick, the agent produces an AgDR with the same shape shown in [What an AgDR looks like](#what-an-agdr-looks-like) above — committed to `docs/agdr/` next to the code it governs.
+With each method, the agent produces an AgDR with the same structure as the one in [What an AgDR looks like](#what-an-agdr-looks-like). The AgDR is committed to `docs/agdr/` with the code that it governs.
 
 ### Confirm it
 
-Don't just trust that the output above is well-formed — check it. Clone this repo (or vendor `schema/` + `scripts/validate-agdr.js` into yours) and run the same validator CI runs on every PR here:
+Do not assume that the output is well-formed. Check it. Clone this repo, or vendor `schema/` and `scripts/validate-agdr.js` into your repo. Then run the same validator that CI runs on every PR in this repo:
 
 ```bash
 git clone https://github.com/me2resh/agent-decision-record.git && cd agent-decision-record
@@ -145,11 +145,11 @@ npm install
 node scripts/validate-agdr.js /path/to/your-project/docs/agdr/AgDR-0001-*.md
 ```
 
-A passing run confirms your first AgDR has valid frontmatter, a real Y-statement, and the required sections — the same bar the AgDR's own `examples/` are held to.
+A passing run confirms that your first AgDR has valid frontmatter, a real Y-statement, and the required sections. CI checks the `examples/` in this repo against the same requirements.
 
 ## AgDR Template
 
-See [agdr-template.md](agdr-template.md) for the full and short templates, and [SPEC.md](SPEC.md) for the normative spec — every required field, enum value, and body-structure rule lives there as the single source of truth.
+See [agdr-template.md](agdr-template.md) for the full and short templates. [SPEC.md](SPEC.md) is the single normative reference for every required field, enum value, and body-structure rule.
 
 ### Required Fields (summary)
 
@@ -188,14 +188,14 @@ your-project/
 ```
 
 **Why per-project?**
-- Decisions travel with the code they affect
+- Decisions stay with the code that they affect
 - Each project has its own ID sequence
 - PRs can reference AgDRs in the same repo
-- History preserved if project is forked
+- The history is kept if the project is forked
 
 ## Validation & CI
 
-A standard that asks agents for "rigor and traceability" should be able to check its own homework. This repo runs three checks on every PR (see [.github/workflows/](.github/workflows/)):
+A standard that asks agents for "rigor and traceability" should be able to check its own content. This repo runs three checks on every PR (see [.github/workflows/](.github/workflows/)):
 
 | Workflow | Checks | Blocking? |
 |----------|--------|-----------|
@@ -234,7 +234,7 @@ Codex skill folder for AgDR decision gating and file generation: [tools/codex/](
 
 ### Cursor
 
-MDC rule with `alwaysApply: true` for Cursor's modern `.cursor/rules/` format. Also includes legacy `.cursorrules` for backward compatibility: [tools/cursor/](tools/cursor/)
+The [tools/cursor/](tools/cursor/) folder has an MDC rule with `alwaysApply: true` for the current Cursor `.cursor/rules/` format. It also includes a legacy `.cursorrules` file for backward compatibility: [tools/cursor/](tools/cursor/)
 
 ### GitHub Copilot
 
@@ -254,7 +254,7 @@ Pre-commit hooks to enforce AgDR creation: [tools/git-hooks/](tools/git-hooks/)
 
 ## Examples
 
-Real-world AgDRs from production projects (anonymised):
+Real-world AgDRs from production projects (anonymized):
 
 | Example | Domain | Key Decision |
 |---------|--------|-------------|
@@ -279,9 +279,9 @@ Create an AgDR when the AI agent:
 | Makes architecture choices | "I'll structure this as microservices" |
 | Picks a convention | "We'll use kebab-case for file names" |
 
-**Don't create AgDRs for:**
+**Do not create AgDRs for:**
 - Trivial choices (variable names, formatting)
-- Following existing project conventions
+- Choices that follow existing project conventions
 - Bug fixes with obvious solutions
 
 ## Adopters
@@ -292,9 +292,9 @@ Organizations using AgDR:
 |--------------|-------------|
 | [ApexYard](https://github.com/me2resh/apexyard) | Open-source SDLC framework that records its agents' decisions as AgDRs |
 
-*Want to be listed? Open a PR!*
+*To add your organization to this list, open a PR.*
 
-> **AgDR and ApexYard.** [ApexYard](https://github.com/me2resh/apexyard) is a multi-project SDLC framework that *uses* AgDR to record the decisions its agents make — but AgDR is an independent standard with no dependency on it. You can adopt AgDR on its own, in any repo, with any agent.
+> **AgDR and ApexYard.** [ApexYard](https://github.com/me2resh/apexyard) is a multi-project SDLC framework that *uses* AgDR to record the decisions of its agents. AgDR is an independent standard and does not depend on ApexYard. You can adopt AgDR on its own, in any repo, with any agent.
 
 ## Changelog
 
@@ -312,7 +312,7 @@ Ideas for contribution:
 
 ## Credits & Attribution
 
-AgDR builds on the foundational work of:
+AgDR is based on the work of:
 
 - **[Architecture Decision Records](https://github.com/joelparkerhenderson/architecture-decision-record)** by Joel Parker Henderson - The comprehensive ADR resource that inspired this project
 - **[MADR](https://adr.github.io/madr/)** - Markdown Any Decision Records format
@@ -329,8 +329,8 @@ You are free to share and adapt this material with appropriate credit.
 
 Created by [me2resh](https://github.com/me2resh)
 
-## JSON serialisation
+## JSON serialization
 
-JSON is an additional serialisation of the existing AgDR information model for APIs, agents, and tooling. Markdown remains the repository-native representation and remains valid and supported. The JSON media type is `application/vnd.agdr+json`.
+JSON is an additional serialization of the existing AgDR information model for APIs, agents, and tooling. Markdown remains the repository-native representation and remains valid and supported. The JSON media type is `application/vnd.agdr+json`.
 
-The schema is [`schema/agdr-json.schema.json`](schema/agdr-json.schema.json), with examples under [`examples/json/`](examples/json/). The field mapping and round-trip rules are defined in [SPEC.md §9](SPEC.md#9-json-serialisation). Run `npm run validate:json` to validate every JSON example and `npm run validate:equivalence` to verify the shared Markdown/JSON example.
+The schema is [`schema/agdr-json.schema.json`](schema/agdr-json.schema.json), with examples under [`examples/json/`](examples/json/). The field mapping and round-trip rules are defined in [SPEC.md §9](SPEC.md#9-json-serialization). Run `npm run validate:json` to validate every JSON example. Run `npm run validate:equivalence` to verify the shared Markdown/JSON example.

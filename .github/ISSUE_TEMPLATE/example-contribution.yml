@@ -34,7 +34,7 @@ body:
     attributes:
       label: Checklist
       options:
-        - label: This is a real decision (anonymised if needed), not a hypothetical
+        - label: This is a real decision (anonymized if needed), not a hypothetical
           required: true
         - label: I've followed agdr-template.md / SPEC.md for the required fields and sections
           required: true

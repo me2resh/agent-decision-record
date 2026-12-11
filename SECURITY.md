@@ -10,12 +10,12 @@ tooling — there is no hosted service. The realistic security surface is:
   adopter's environment)
 - Template or spec content that, if maliciously altered, could induce an
   automated agent to take an unsafe action
-- Supply-chain concerns in any dependencies the tooling pulls in
+- Supply-chain concerns in any dependencies that the tooling installs
 
 ## Supported Versions
 
 Security fixes are applied to the latest tagged release and to `main`. Older
-tags are not back-patched — upgrade to the latest version.
+tags are not back-patched. Upgrade to the latest version.
 
 | Version | Supported |
 |---------|-----------|
@@ -39,9 +39,9 @@ When reporting, please include:
 
 ## What to Expect
 
-- **Acknowledgement** within 5 business days.
+- **Acknowledgment** within 5 business days.
 - An initial assessment and severity triage shortly after.
-- Coordinated disclosure once a fix is available — we will credit reporters who
+- Coordinated disclosure when a fix is available. We will credit reporters who
   wish to be named.
 
-Thank you for helping keep the AgDR ecosystem and its adopters safe.
+Thank you for your help with the security of AgDR and its adopters.

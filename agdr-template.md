@@ -1,6 +1,6 @@
 # AgDR Template
 
-Use this template when documenting AI agent decisions. For the normative rules behind every field and section below — required vs. optional, enum values, body-structure requirements — see [SPEC.md](SPEC.md), the single source of truth. This file exists to give you copy-pasteable starting points.
+Use this template to document AI agent decisions. [SPEC.md](SPEC.md) is the single normative reference for every field and section below: required and optional fields, enum values, and body-structure requirements. This file gives templates that you can copy.
 
 ## Full Template
 
@@ -104,9 +104,9 @@ Use the full template for complex decisions with multiple stakeholders or signif
 
 ## Tips for Writing Good AgDRs
 
-1. **Be specific** - "3x faster" beats "much faster"
-2. **List real options** - Don't create strawman alternatives
+1. **Be specific** - Write "3x faster", not "much faster"
+2. **List real options** - Do not add options that you did not seriously consider
 3. **Justify with evidence** - Benchmarks, docs, team experience
-4. **Own the tradeoffs** - Every decision has downsides
-5. **Keep it brief** - If it's too long, the decision might be too big
+4. **State the tradeoffs** - Every decision has tradeoffs
+5. **Keep the AgDR short** - If the AgDR is too long, the decision might be too big for one record
 6. **Link artifacts** - Connect to PRs, commits, issues

@@ -4,7 +4,7 @@ applyTo: "docs/agdr/**"
 
 ## Writing Agent Decision Records
 
-When creating or editing AgDR files, follow this format strictly.
+When you create or edit AgDR files, follow this format strictly.
 
 Use YAML frontmatter with these required fields: `id`, `timestamp` (ISO-8601), `agent` (copilot), `model`, `trigger` (user-prompt, hook, or automation), `status` (proposed, executed, superseded).
 
@@ -14,11 +14,11 @@ Include a Context section with 2-4 bullet points of decision-relevant context on
 
 Include an Options Considered table with at least 2 options, each with Pros and Cons columns.
 
-Include a Decision section starting with "Chosen: **{Option}**, because" followed by specific justification.
+Include a Decision section that starts with "Chosen: **{Option}**, because" and then gives a specific justification.
 
-Include a Consequences section listing what changes and what tradeoffs are accepted.
+Include a Consequences section that lists what changes and which tradeoffs you accept.
 
-File naming: `AgDR-{NNNN}-{slug}.md` where NNNN is zero-padded and slug is lowercase hyphenated (max 50 chars).
+Name the file `AgDR-{NNNN}-{slug}.md`, where NNNN is zero-padded and slug is lowercase and hyphenated (max 50 chars).
 
 Template:
 

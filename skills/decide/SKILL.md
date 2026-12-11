@@ -1,15 +1,15 @@
 ---
 name: decide
-description: Enforces structured decision-making by creating Agent Decision Records (AgDR). Use when comparing libraries, choosing patterns, making architecture choices, or any "should I use X or Y" moment.
+description: This skill makes the agent follow a structured decision process and create Agent Decision Records (AgDR). Use it when you compare libraries, choose patterns, make architecture choices, or must answer a "should I use X or Y" question.
 ---
 
 <!-- Mirrors commands/decide.md's Trigger/Process/Rules sections. Skill files
      must be self-contained (no cross-file references at invocation time), so
-     this can't just point at the other file — if you change one, change both. -->
+     this file cannot only refer to the other file. If you change one file, change the other file too. -->
 
 # /decide - Technical Decision Gate
 
-Forces structured decision-making and creates an auditable Agent Decision Record (AgDR).
+This skill makes the agent follow a structured decision process and creates an auditable Agent Decision Record (AgDR).
 
 ## Trigger
 
@@ -21,19 +21,19 @@ Forces structured decision-making and creates an auditable Agent Decision Record
 
 ## Decision Gate Constraints
 
-Before creating an AgDR, resolve these constraints:
+Before you create an AgDR, resolve these constraints:
 
-- **Do not** document a decision before understanding the real problem
-- **Do not** accept the first option — at least 2 viable alternatives must be compared. This applies to the full and the short template. When only one option is viable, still list at least one rejected option in the table, and say in one line why it is not viable
-- **Do not** list pros/cons you haven't verified — base claims on evidence
-- **Do not** write "better" or "faster" without specifics — use measurable criteria
-- **Do not** proceed without naming the tradeoff you're accepting
+- **Do not** document a decision before you understand the real problem
+- **Do not** accept the first option. Compare at least 2 viable options. This rule applies to the full template and to the short template. When only one option is viable, still list at least one rejected option in the table. State in one line why that option is not viable.
+- **Do not** list pros/cons that you have not verified. Base claims on evidence.
+- **Do not** write "better" or "faster" without specific data. Use measurable criteria.
+- **Do not** proceed until you name the tradeoff that you accept
 
 ## Process
 
 ### 1. Parse Decision Topic
 
-Extract the decision topic from input. If unclear, ask:
+Extract the decision topic from the input. If the topic is not clear, ask:
 ```
 What technical decision do you need to make?
 ```
@@ -43,7 +43,7 @@ What technical decision do you need to make?
 Identify decision-relevant context only:
 - What problem are we solving?
 - What constraints exist?
-- What's already in the codebase?
+- What is already in the codebase?
 
 ### 3. List Options
 
@@ -62,7 +62,7 @@ State the chosen option with justification.
 
 ### 5. Generate AgDR
 
-Create file at `{project-root}/docs/agdr/AgDR-{NNNN}-{slug}.md`:
+Create the file at `{project-root}/docs/agdr/AgDR-{NNNN}-{slug}.md`:
 
 ```markdown
 ---
@@ -107,13 +107,13 @@ installs the package, use:
 npx --no-install agdr-validate docs/agdr/AgDR-{NNNN}-{slug}.md
 ```
 
-When working inside the AgDR repository itself, use the local CLI:
+When you work in the AgDR repository itself, use the local CLI:
 
 ```bash
 node packages/validator/cli.js docs/agdr/AgDR-{NNNN}-{slug}.md
 ```
 
-If validation reports any issue, correct the record and run the command again.
+If validation reports any issue, correct the record. Then run the command again.
 Do not report the decision as complete until it returns exit code 0. The
 repository-wide validator remains the CI check for duplicate IDs and all files:
 
@@ -145,10 +145,10 @@ Proceeding with: {brief action}
 
 ## Rules
 
-1. **Always create AgDR** - No decision without a record
-2. **Context is minimal** - Only what influenced the decision
-3. **Y-statement required** - One-line summary at top
-4. **Options table required** - At least 2 options compared
-5. **Justification required** - "because" clause mandatory
-6. **Timestamp precise** - Full ISO-8601 with time
-7. **Slug from title** - Lowercase, hyphens, max 50 chars
+1. **Always create an AgDR** - Record every decision.
+2. **Keep the context minimal** - Include only what influenced the decision.
+3. **Include the Y-statement** - Put a one-line summary at the top.
+4. **Include the options table** - Compare at least 2 options.
+5. **Include the justification** - The "because" clause is mandatory.
+6. **Use a precise timestamp** - Use the full ISO-8601 format with the time.
+7. **Make the slug from the title** - Use lowercase letters and hyphens, max 50 chars.

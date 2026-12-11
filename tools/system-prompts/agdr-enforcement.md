@@ -85,7 +85,7 @@ If AgDR is missing, request it before approving the PR.
 
 ## Cursor-Specific Prompt
 
-For Cursor AI, add to `.cursorrules`:
+For Cursor AI, add this text to `.cursorrules`:
 
 ```
 # AgDR - Agent Decision Records
@@ -107,7 +107,7 @@ Always document BEFORE implementing.
 
 ## GitHub Copilot Instructions
 
-For Copilot, add to `.github/copilot-instructions.md`:
+For Copilot, add this text to `.github/copilot-instructions.md`:
 
 ```markdown
 ## Decision Documentation

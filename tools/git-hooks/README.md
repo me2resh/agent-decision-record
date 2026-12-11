@@ -1,6 +1,6 @@
 # Git Hooks for AgDR
 
-Git hooks to help enforce AgDR creation in your workflow.
+These Git hooks help you enforce the creation of AgDRs in your workflow.
 
 ## Available Hooks
 
@@ -28,11 +28,11 @@ chmod +x /path/to/your/project/.git/hooks/pre-commit
 **Behavior:**
 - Shows a warning if dependency files changed without AgDR
 - Does NOT block the commit (warning only)
-- To make it blocking, edit the script and uncomment `exit 1`
+- To make the hook block the commit, uncomment `exit 1` in the script
 
 ## Using with Husky (Node.js)
 
-If you use [Husky](https://typicode.github.io/husky/), add to `.husky/pre-commit`:
+If you use [Husky](https://typicode.github.io/husky/), add this code to `.husky/pre-commit`:
 
 ```bash
 #!/bin/sh
@@ -50,7 +50,7 @@ fi
 
 ## Using with pre-commit (Python)
 
-Add to `.pre-commit-config.yaml`:
+Add this configuration to `.pre-commit-config.yaml`:
 
 ```yaml
 repos:

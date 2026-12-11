@@ -2,7 +2,7 @@
 
 ## Installation
 
-The canonical command file lives at [`commands/decide.md`](../../commands/decide.md) in the repo root (that's also what the Claude Code plugin installs — see [Quick Start](../../README.md#quick-start)). Copy it to your project's `.claude/commands/` directory:
+The canonical command file is at [`commands/decide.md`](../../commands/decide.md) in the repo root. The Claude Code plugin also installs this file (see [Quick Start](../../README.md#quick-start)). Copy it to your project's `.claude/commands/` directory:
 
 ```bash
 mkdir -p /path/to/your/project/.claude/commands
@@ -10,7 +10,7 @@ curl -o /path/to/your/project/.claude/commands/decide.md \
   https://raw.githubusercontent.com/me2resh/agent-decision-record/main/commands/decide.md
 ```
 
-Or, if you've cloned this repo:
+Or, if you cloned this repo:
 
 ```bash
 cp commands/decide.md /path/to/your/project/.claude/commands/decide.md
@@ -18,7 +18,7 @@ cp commands/decide.md /path/to/your/project/.claude/commands/decide.md
 
 This registers `/decide` as a slash command in Claude Code.
 
-(This directory previously shipped its own copy of `decide.md`. It was dropped in favor of the single canonical copy at `commands/decide.md` — two copies of the same command body was exactly the drift trap AgDR itself exists to catch.)
+(This directory previously shipped its own copy of `decide.md`. It was removed so that only the canonical copy at `commands/decide.md` remains. Two copies of the same command body can become different over time, and AgDR exists to detect this type of drift.)
 
 ## Usage
 
@@ -28,7 +28,7 @@ This registers `/decide` as a slash command in Claude Code.
 /decide REST vs GraphQL for the new API
 ```
 
-Claude Code will:
+Claude Code follows these steps:
 1. Analyze your codebase context
 2. Present 2-4 options with pros/cons table
 3. Make a recommendation with the Y-statement format
@@ -37,7 +37,7 @@ Claude Code will:
 
 ## Enforcement via CLAUDE.md
 
-For automatic decision detection (without needing to manually invoke `/decide`), add trigger patterns to your project's `CLAUDE.md`:
+To make Claude Code detect decisions automatically, without a manual `/decide` command, add trigger patterns to your project's `CLAUDE.md`:
 
 ```markdown
 ## Technical Decisions
